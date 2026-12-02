@@ -78,4 +78,16 @@ class CodeFormattersTest {
         assertEquals("dockerfile", CodeFormatters.resolveMarkdownLanguage(null, "Dockerfile", "Dockerfile"))
         assertEquals("", CodeFormatters.resolveMarkdownLanguage("txt", "notes.txt", "PLAIN_TEXT"))
     }
+
+    @Test
+    fun `formatMarkdownStatusMessage handles language and line count`() {
+        assertEquals(
+            "Copied Markdown block (kotlin, lines 13-47)",
+            CodeFormatters.formatMarkdownStatusMessage(13, 47, "kotlin"),
+        )
+        assertEquals(
+            "Copied Markdown block (line 13)",
+            CodeFormatters.formatMarkdownStatusMessage(13, 13, ""),
+        )
+    }
 }

@@ -1,8 +1,10 @@
 package io.github.leorocku.starryleo.idetools
 
+import com.intellij.codeInsight.hint.HintManager
 import com.intellij.openapi.actionSystem.ActionUpdateThread
 import com.intellij.openapi.actionSystem.AnActionEvent
 import com.intellij.openapi.actionSystem.CommonDataKeys
+import com.intellij.openapi.editor.Editor
 import com.intellij.openapi.fileEditor.FileDocumentManager
 import com.intellij.openapi.ide.CopyPasteManager
 import com.intellij.openapi.project.DumbAwareAction
@@ -18,15 +20,19 @@ abstract class BaseCopyCodeAction : DumbAwareAction() {
     }
 
     override fun actionPerformed(e: AnActionEvent) {
-        val selection = extractSelection(e) ?: return
+        val editor = e.getData(CommonDataKeys.EDITOR) ?: return
+        val selection = extractSelection(e, editor)
         val formatted = format(selection)
         CopyPasteManager.getInstance().setContents(StringSelection(formatted))
+        // New UI 下状态栏 info 区域常被隐藏，改用编辑器内轻提示气泡确保即时可见
+        HintManager.getInstance().showInformationHint(editor, statusMessage(selection, formatted))
     }
 
     protected abstract fun format(selection: CodeSelection): String
 
-    private fun extractSelection(e: AnActionEvent): CodeSelection? {
-        val editor = e.getData(CommonDataKeys.EDITOR) ?: return null
+    protected abstract fun statusMessage(selection: CodeSelection, formatted: String): String
+
+    private fun extractSelection(e: AnActionEvent, editor: Editor): CodeSelection {
         val document = editor.document
         val selectionModel = editor.selectionModel
         val hasSelection = selectionModel.hasSelection()
@@ -94,10 +100,18 @@ class CopyPathAndLineRangeAction : BaseCopyCodeAction() {
     override fun format(selection: CodeSelection): String {
         return CodeFormatters.formatPathWithLineRange(selection.path, selection.startLine, selection.endLine)
     }
+
+    override fun statusMessage(selection: CodeSelection, formatted: String): String {
+        return "Copied: $formatted"
+    }
 }
 
 class CopyMarkdownCodeBlockAction : BaseCopyCodeAction() {
     override fun format(selection: CodeSelection): String {
         return CodeFormatters.formatMarkdownCodeBlock(selection.code, selection.languageId)
+    }
+
+    override fun statusMessage(selection: CodeSelection, formatted: String): String {
+        return CodeFormatters.formatMarkdownStatusMessage(selection.startLine, selection.endLine, selection.languageId)
     }
 }

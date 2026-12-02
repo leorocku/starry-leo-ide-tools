@@ -153,6 +153,13 @@ object CodeFormatters {
         return "$fence$lang\n$code\n$fence"
     }
 
+    fun formatMarkdownStatusMessage(startLine: Int, endLine: Int, languageId: String): String {
+        val linePart = if (startLine == endLine) "line $startLine" else "lines $startLine-$endLine"
+        val lang = languageId.trim()
+        val detail = if (lang.isEmpty()) linePart else "$lang, $linePart"
+        return "Copied Markdown block ($detail)"
+    }
+
     fun resolveMarkdownLanguage(extension: String?, fileName: String?, fileTypeName: String?): String {
         val normalizedName = fileName?.trim()?.lowercase()
         if (!normalizedName.isNullOrEmpty()) {
