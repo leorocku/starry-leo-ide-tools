@@ -1,0 +1,27 @@
+<idea-plugin>
+    <id>io.github.leorocku.starryleo.idetools</id>
+    <name>Copy Code Format</name>
+    <vendor>leorocku</vendor>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <actions>
+        <group
+            id="io.github.leorocku.starryleo.idetools.CopyCodeFormatGroup"
+            text="Copy Code Format"
+            description="Copy selected code in different formats"
+            popup="true">
+            <add-to-group group-id="EditorPopupMenu" anchor="after" relative-to-action="$Copy"/>
+            <action
+                id="io.github.leorocku.starryleo.idetools.CopyPathAndLineRange"
+                class="io.github.leorocku.starryleo.idetools.CopyPathAndLineRangeAction"
+                text="Path &amp; Line Range"
+                description="Copy relative file path with line range (e.g. src/App.kt:13-47)"/>
+            <action
+                id="io.github.leorocku.starryleo.idetools.CopyMarkdownCodeBlock"
+                class="io.github.leorocku.starryleo.idetools.CopyMarkdownCodeBlockAction"
+                text="Markdown Code Block"
+                description="Copy selected code as a Markdown fenced code block"/>
+        </group>
+    </actions>
+</idea-plugin>

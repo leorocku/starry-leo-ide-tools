@@ -6,8 +6,11 @@
 
 # Gradle & JVM builds
 .gradle/
+.intellijPlatform/
+.kotlin/
 build/
 out/
+*.hprof
 !**/gradle/wrapper/gradle-wrapper.jar
 
 # OS
