@@ -1,0 +1,19 @@
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Gradle & JVM builds
+.gradle/
+build/
+out/
+!**/gradle/wrapper/gradle-wrapper.jar
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment secrets
+.env
+.env.*
